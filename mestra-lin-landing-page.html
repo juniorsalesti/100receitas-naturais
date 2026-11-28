@@ -1067,29 +1067,94 @@
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
     }
 
-    .offer-card {
-      max-width: 560px;
+    .offer-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      max-width: 980px;
       margin: 0 auto;
+      align-items: stretch;
+    }
+
+    .offer-card {
+      width: 100%;
       background-color: var(--paper);
       color: var(--ink);
       border-radius: 6px;
       border: 1px solid var(--line);
       box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .offer-card--featured {
+      border: 2px solid var(--gold);
+      box-shadow: 0 24px 56px rgba(184, 145, 47, 0.25);
     }
 
     .offer-card-top-bar {
-      background-color: var(--jade-deep);
-      color: #FDFBF7;
-      padding: 14px;
+      background-color: var(--paper-2);
+      color: var(--ink-soft);
+      padding: 12px 16px;
       text-align: center;
       font-size: 0.8125rem;
       font-weight: 600;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .offer-card--featured .offer-card-top-bar {
+      background-color: var(--jade-deep);
+      color: #FDFBF7;
+      border-bottom: 1px solid var(--gold);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 16px;
+    }
+
+    .offer-seal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--gold);
+      color: var(--ink);
+      padding: 3px 10px;
+      border-radius: 3px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     .offer-card-body {
-      padding: 32px 28px;
+      padding: 28px 24px 0 24px;
+    }
+
+    .offer-card-head {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .offer-card-head h3 {
+      font-size: 1.625rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .offer-card-head p {
+      font-size: 0.9375rem;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .offer-card-footer {
+      padding: 0 24px 28px 24px;
     }
 
     .offer-checklist {
@@ -1097,8 +1162,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--line);
+      padding: 22px 0;
     }
 
     .offer-checklist li {
@@ -1114,6 +1178,11 @@
       font-size: 1rem;
     }
 
+    .offer-checklist .muted-item {
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
     .offer-checklist .check {
       color: var(--jade);
       font-weight: 700;
@@ -1123,13 +1192,14 @@
 
     .price-box {
       text-align: center;
-      padding: 24px 0;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .price-old {
-      font-size: 0.9375rem;
-      color: var(--muted);
-      text-decoration: line-through;
+    .offer-card--featured .price-box {
+      background-color: rgba(239, 231, 210, 0.6);
+      margin: 0 -24px;
+      padding: 22px 24px;
     }
 
     .price-current-row {
@@ -1137,7 +1207,6 @@
       align-items: baseline;
       justify-content: center;
       gap: 8px;
-      margin-top: 4px;
     }
 
     .price-current-row .prefix {
@@ -1149,29 +1218,58 @@
 
     .price-current-row .price-val {
       font-family: var(--font-display);
-      font-size: 3.5rem;
+      font-size: 3rem;
       font-weight: 700;
       color: var(--cinnabar);
       line-height: 1;
       letter-spacing: -0.02em;
     }
 
+    .price-current-row .price-val--basic {
+      color: var(--ink);
+      font-size: 2.75rem;
+    }
+
     .price-note {
       font-size: 0.8125rem;
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .btn-offer {
       width: 100%;
-      padding: 18px 24px;
-      font-size: 1.125rem;
+      padding: 16px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .btn-offer-secondary {
+      background-color: var(--jade-deep);
+      color: #FDFBF7;
+      box-shadow: 0 4px 12px rgba(29, 58, 50, 0.25);
+    }
+
+    .btn-offer-secondary:hover {
+      background-color: var(--jade);
+    }
+
+    .offer-card-guarantee {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
     }
 
     .countdown-box {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid rgba(220, 211, 187, 0.8);
+      margin: 32px auto 0 auto;
+      max-width: 420px;
+      padding: 18px 20px;
+      background-color: rgba(29, 58, 50, 0.6);
+      border: 1px solid rgba(62, 98, 89, 0.6);
+      border-radius: 6px;
       text-align: center;
     }
 
@@ -1183,19 +1281,19 @@
       font-family: monospace;
       font-size: 1rem;
       font-weight: 700;
-      color: var(--cinnabar);
+      color: var(--paper);
     }
 
     .timer-unit {
-      background-color: var(--paper-2);
-      border: 1px solid var(--line);
-      padding: 4px 8px;
+      background-color: var(--ink);
+      border: 1px solid var(--jade);
+      padding: 4px 10px;
       border-radius: 3px;
     }
 
     .countdown-label {
       font-size: 0.75rem;
-      color: var(--muted);
+      color: rgba(220, 211, 187, 0.85);
       margin-top: 8px;
     }
 
@@ -1376,7 +1474,7 @@
     }
 
     .final-cta-inner {
-      max-width: 760px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
@@ -1385,23 +1483,110 @@
       margin-bottom: 20px;
     }
 
-    .final-cta-inner p {
+    .final-cta-inner > p {
       font-size: 1.0625rem;
       color: var(--ink-soft);
       line-height: 1.65;
-      margin-bottom: 36px;
+      max-width: 680px;
+      margin: 0 auto 40px auto;
+    }
+
+    .final-options-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      text-align: left;
+      align-items: stretch;
+    }
+
+    .final-option-card {
+      background-color: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .final-option-card--featured {
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 30px rgba(184, 145, 47, 0.16);
+    }
+
+    .final-option-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .final-option-top h3 {
+      font-size: 1.375rem;
+      color: var(--ink);
+    }
+
+    .final-option-price {
+      font-family: var(--font-display);
+      font-size: 1.625rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .final-option-card--featured .final-option-price {
+      color: var(--cinnabar);
+    }
+
+    .final-option-desc {
+      margin-top: 12px;
+      font-size: 0.875rem;
+      color: var(--ink-soft);
+    }
+
+    .final-option-list {
+      list-style: none;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.875rem;
+      color: var(--ink);
+    }
+
+    .final-option-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .final-option-list .check {
+      color: var(--jade);
+      font-weight: 700;
+    }
+
+    .final-option-list .muted-item {
+      color: var(--muted);
     }
 
     .final-cta-btn {
-      padding: 18px 40px;
-      font-size: 1.125rem;
+      margin-top: 24px;
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .final-trust {
-      margin-top: 20px;
+      margin-top: 28px;
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
-      gap: 20px;
+      gap: 14px 20px;
       font-size: 0.8125rem;
       color: var(--muted);
     }
@@ -1565,6 +1750,20 @@
 
       .target-grid {
         grid-template-columns: repeat(2, 1fr);
+      }
+
+      .offer-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+
+      .offer-card--featured {
+        transform: scale(1.02);
+      }
+
+      .final-options-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
       }
 
       .guarantee-card {
@@ -1739,7 +1938,7 @@
           </div>
         </a>
 
-        <a href="https://pay.kiwify.com.br/YfrIDx2" target="_blank" rel="noopener noreferrer" class="btn-cta btn-header">
+        <a href="#oferta" class="btn-cta btn-header">
           Quero as 100 receitas
         </a>
       </div>
@@ -1777,7 +1976,7 @@
           </ul>
 
           <div class="hero-actions">
-            <a href="https://pay.kiwify.com.br/YfrIDx2" target="_blank" rel="noopener noreferrer" class="btn-cta hero-btn pulse-glow">
+            <a href="#oferta" class="btn-cta hero-btn pulse-glow">
               Quero as 100 receitas da Mestra Lin →
             </a>
 
@@ -2054,7 +2253,7 @@
   <section class="bonus-section">
     <div class="container">
       <div class="bonus-header reveal">
-        <span class="eyebrow">Comprando hoje você também recebe</span>
+        <span class="eyebrow">Inclusos no Pacote Completo (R$ 27,00)</span>
         <h2>3 bônus para você sair do zero direto pro resultado</h2>
       </div>
 
@@ -2064,7 +2263,7 @@
           <div>
             <div class="bonus-card-top">
               <span class="bonus-tag">BÔNUS 1</span>
-              <span class="bonus-note">Incluso hoje</span>
+              <span class="bonus-note">Vendido separadamente</span>
             </div>
             <h3>Plano de 30 Dias</h3>
             <p>Seu mês inteiro organizado receita por receita — semana a semana — pra você só seguir, sem precisar decidir nada sozinha.</p>
@@ -2080,7 +2279,7 @@
           <div>
             <div class="bonus-card-top">
               <span class="bonus-tag">BÔNUS 2</span>
-              <span class="bonus-note">Incluso hoje</span>
+              <span class="bonus-note">Vendido separadamente</span>
             </div>
             <h3>Guia dos Chás</h3>
             <p>O passo a passo certo de tempo de infusão, temperatura da água e quantidade de folhas pra cada chá render o máximo efeito.</p>
@@ -2096,7 +2295,7 @@
           <div>
             <div class="bonus-card-top">
               <span class="bonus-tag">BÔNUS 3</span>
-              <span class="bonus-note">Incluso hoje</span>
+              <span class="bonus-note">Vendido separadamente</span>
             </div>
             <h3>Saúde e Autocuidado na Horta</h3>
             <p>Como cultivar em casa as ervas mais usadas nas receitas — mesmo em vaso pequeno — pra você ter ingrediente fresco sempre à mão.</p>
@@ -2109,7 +2308,7 @@
       </div>
 
       <div class="bonus-total-banner reveal">
-        Os bônus juntos valem <strong>R$ 161</strong> — e estão inclusos hoje, sem custo adicional, junto com as 100 receitas.
+        Os bônus juntos valem <strong>R$ 161</strong> — e estão inclusos hoje, sem custo adicional, na opção <strong>Pacote Completo de R$ 27,00</strong>.
       </div>
     </div>
   </section>
@@ -2244,7 +2443,7 @@
     <div class="container">
       <div class="offer-header reveal">
         <span class="eyebrow">A oferta de hoje</span>
-        <h2>Leve as 100 receitas e os 3 bônus agora</h2>
+        <h2>Escolha como quer levar as 100 receitas hoje</h2>
       </div>
 
       <!-- Product Mockup Image -->
@@ -2252,55 +2451,110 @@
         <img src="https://i.ibb.co/N6KCJSrh/Guia-da-Sa-de-Natural-Chinesa.png" decoding="async" onerror="this.onerror=null;this.src='/images/Guia-da-Sa-de-Natural-Chinesa.png';" alt="Mockup do Guia da Saúde Natural Chinesa - 100 Receitas e Bônus" width="380" height="570" style="max-width: 380px; width: 100%; height: auto; object-fit: contain;">
       </div>
 
-      <!-- Pricing Card -->
-      <div class="offer-card reveal">
-        <div class="offer-card-top-bar">
-          Acesso imediato após a confirmação do pagamento
-        </div>
-
-        <div class="offer-card-body">
-          <ul class="offer-checklist">
-            <li class="main-item">
-              <span class="check">✓</span>
-              <span>100 Receitas Tradicionais da Mestra Lin (PDF completo)</span>
-            </li>
-            <li>
-              <span class="check">✓</span>
-              <span>Bônus 1 — Plano de 30 Dias</span>
-            </li>
-            <li>
-              <span class="check">✓</span>
-              <span>Bônus 2 — Guia dos Chás</span>
-            </li>
-            <li>
-              <span class="check">✓</span>
-              <span>Bônus 3 — Saúde e Autocuidado na Horta</span>
-            </li>
-          </ul>
-
-          <div class="price-box">
-            <div class="price-old">De R$ 197</div>
-            <div class="price-current-row">
-              <span class="prefix">Por apenas</span>
-              <span class="price-val">R$ 19,90</span>
+      <!-- Dual Pricing Cards -->
+      <div class="offer-cards-grid">
+        <!-- Card 1: Somente o Livro -->
+        <div class="offer-card reveal">
+          <div>
+            <div class="offer-card-top-bar">
+              Opção 1 · Acesso imediato após confirmação do pagamento
             </div>
-            <div class="price-note">Pagamento único · Pix, cartão ou boleto</div>
+
+            <div class="offer-card-body">
+              <div class="offer-card-head">
+                <h3>Somente o Livro</h3>
+                <p>Acesso às 100 receitas tradicionais da Mestra Lin.</p>
+              </div>
+
+              <div class="price-box">
+                <div class="price-current-row">
+                  <span class="prefix">Por</span>
+                  <span class="price-val price-val--basic">R$ 10,00</span>
+                </div>
+                <div class="price-note">Pagamento único · Pix, cartão ou boleto</div>
+              </div>
+
+              <ul class="offer-checklist">
+                <li class="main-item">
+                  <span class="check">✓</span>
+                  <span>Livro principal em PDF.</span>
+                </li>
+                <li class="muted-item">
+                  <span>—</span>
+                  <span>Não inclui nenhum dos três bônus.</span>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <a href="https://pay.kiwify.com.br/YfrIDx2" target="_blank" rel="noopener noreferrer" class="btn-cta btn-offer pulse-glow">
-            Quero as 100 receitas agora →
-          </a>
-
-          <!-- Realtime countdown timer -->
-          <div class="countdown-box">
-            <div class="timer-display" id="countdown-timer">
-              <span class="timer-unit" id="timer-hours">00</span> :
-              <span class="timer-unit" id="timer-minutes">14</span> :
-              <span class="timer-unit" id="timer-seconds">52</span>
-            </div>
-            <div class="countdown-label">Condição especial encerra ao fim deste cronômetro</div>
+          <div class="offer-card-footer">
+            <a href="https://pay.kiwify.com.br/o8Lffz8" data-offer="somente-o-livro" target="_blank" rel="noopener noreferrer" class="btn-cta btn-offer btn-offer-secondary">
+              QUERO SOMENTE O LIVRO
+            </a>
+            <div class="offer-card-guarantee">✓ 7 dias de garantia incondicional</div>
           </div>
         </div>
+
+        <!-- Card 2: Pacote Completo -->
+        <div class="offer-card offer-card--featured reveal">
+          <div>
+            <div class="offer-card-top-bar">
+              <span class="offer-seal-badge">★ MELHOR ESCOLHA</span>
+              <span>Acesso imediato após confirmação</span>
+            </div>
+
+            <div class="offer-card-body">
+              <div class="offer-card-head">
+                <h3>Pacote Completo</h3>
+                <p>Leve o livro principal e receba os três bônus exclusivos.</p>
+              </div>
+
+              <div class="price-box">
+                <div class="price-current-row">
+                  <span class="prefix">Por apenas</span>
+                  <span class="price-val">R$ 27,00</span>
+                </div>
+                <div class="price-note">Pagamento único · Pix, cartão ou boleto</div>
+              </div>
+
+              <ul class="offer-checklist">
+                <li class="main-item">
+                  <span class="check">✓</span>
+                  <span>100 Receitas Tradicionais da Mestra Lin.</span>
+                </li>
+                <li>
+                  <span class="check">✓</span>
+                  <span>Bônus 1 — Plano de 30 Dias.</span>
+                </li>
+                <li>
+                  <span class="check">✓</span>
+                  <span>Bônus 2 — Guia dos Chás.</span>
+                </li>
+                <li>
+                  <span class="check">✓</span>
+                  <span>Bônus 3 — Saúde e Autocuidado na Horta.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="offer-card-footer">
+            <a href="https://pay.kiwify.com.br/y2zl1nb" data-offer="pacote-completo" target="_blank" rel="noopener noreferrer" class="btn-cta btn-offer pulse-glow">
+              QUERO O PACOTE COMPLETO
+            </a>
+            <div class="offer-card-guarantee">✓ 7 dias de garantia incondicional</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Realtime countdown timer -->
+      <div class="countdown-box reveal">
+        <div class="timer-display" id="countdown-timer">
+          <span class="timer-unit" id="timer-hours">00</span> :
+          <span class="timer-unit" id="timer-minutes">14</span> :
+          <span class="timer-unit" id="timer-seconds">52</span>
+        </div>
+        <div class="countdown-label">Condição especial encerra ao fim deste cronômetro</div>
       </div>
     </div>
   </section>
@@ -2403,16 +2657,57 @@
     <div class="container">
       <div class="final-cta-inner reveal">
         <h2>Se você chegou até aqui, vale a pena tentar.</h2>
-        <p>Por <strong>R$ 19,90</strong> você leva 100 receitas construídas ao longo de gerações — com dose certa, modo de preparo e contraindicações claras. Se funcionar pra você, é uma rotina pra vida toda. Se não funcionar, você tem 7 dias pra pedir de volta.</p>
-        
-        <a href="https://pay.kiwify.com.br/YfrIDx2" target="_blank" rel="noopener noreferrer" class="btn-cta final-cta-btn pulse-glow">
-          Quero as 100 receitas da Mestra Lin →
-        </a>
+        <p>Escolha sua opção e leve 100 receitas construídas ao longo de gerações — com dose certa, modo de preparo e contraindicações claras. Se funcionar pra você, é uma rotina pra vida toda. Se não funcionar, você tem 7 dias pra pedir de volta.</p>
+
+        <div class="final-options-grid">
+          <!-- Option 1 -->
+          <div class="final-option-card">
+            <div>
+              <div class="final-option-top">
+                <h3>Somente o Livro</h3>
+                <span class="final-option-price">R$ 10,00</span>
+              </div>
+              <p class="final-option-desc">Acesso às 100 receitas tradicionais da Mestra Lin.</p>
+              <ul class="final-option-list">
+                <li><span class="check">✓</span> <span>Livro principal em PDF.</span></li>
+                <li class="muted-item"><span>—</span> <span>Não inclui os três bônus.</span></li>
+              </ul>
+            </div>
+            <a href="https://pay.kiwify.com.br/o8Lffz8" data-offer="somente-o-livro" target="_blank" rel="noopener noreferrer" class="btn-cta btn-offer-secondary final-cta-btn">
+              QUERO SOMENTE O LIVRO
+            </a>
+          </div>
+
+          <!-- Option 2 -->
+          <div class="final-option-card final-option-card--featured">
+            <div>
+              <div style="margin-bottom: 10px;">
+                <span class="offer-seal-badge">★ MELHOR ESCOLHA</span>
+              </div>
+              <div class="final-option-top">
+                <h3>Pacote Completo</h3>
+                <span class="final-option-price">R$ 27,00</span>
+              </div>
+              <p class="final-option-desc">Leve o livro principal e receba os três bônus exclusivos.</p>
+              <ul class="final-option-list">
+                <li><span class="check">✓</span> <span><strong>100 Receitas Tradicionais da Mestra Lin.</strong></span></li>
+                <li><span class="check">✓</span> <span>Bônus 1 — Plano de 30 Dias.</span></li>
+                <li><span class="check">✓</span> <span>Bônus 2 — Guia dos Chás.</span></li>
+                <li><span class="check">✓</span> <span>Bônus 3 — Saúde e Autocuidado na Horta.</span></li>
+              </ul>
+            </div>
+            <a href="https://pay.kiwify.com.br/y2zl1nb" data-offer="pacote-completo" target="_blank" rel="noopener noreferrer" class="btn-cta final-cta-btn pulse-glow">
+              QUERO O PACOTE COMPLETO
+            </a>
+          </div>
+        </div>
 
         <div class="final-trust">
-          <span>✓ Pagamento Seguro</span>
+          <span>✓ Pagamento 100% Seguro</span>
           <span>·</span>
-          <span>✓ 7 Dias de Garantia</span>
+          <span>✓ 7 Dias de Garantia nas duas opções</span>
+          <span>·</span>
+          <span>✓ Pix, cartão ou boleto</span>
         </div>
       </div>
     </div>
@@ -2441,11 +2736,11 @@
   <div class="sticky-bar" id="sticky-bar">
     <div class="sticky-bar-inner">
       <div class="sticky-bar-left">
-        <span class="sticky-price">R$ 19,90</span>
-        <span class="sticky-desc">100 receitas + 3 bônus · Acesso imediato</span>
+        <span class="sticky-price">A partir de R$ 10,00</span>
+        <span class="sticky-desc">Somente o livro ou Pacote completo</span>
       </div>
-      <a href="https://pay.kiwify.com.br/YfrIDx2" target="_blank" rel="noopener noreferrer" class="btn-cta sticky-btn">
-        Comprar
+      <a href="#oferta" class="btn-cta sticky-btn">
+        Ver ofertas →
       </a>
     </div>
   </div>
@@ -2476,6 +2771,18 @@
   <!-- JAVASCRIPT LOGIC (VANILLA JS, SELF-CONTAINED) -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      /* 0. CHECKOUT URLS BY OFFER OPTION */
+      const CHECKOUT_URLS = {
+        bookOnly: 'https://pay.kiwify.com.br/o8Lffz8', // Opção 1: Somente o Livro (R$ 10,00)
+        completePackage: 'https://pay.kiwify.com.br/y2zl1nb' // Opção 2: Pacote Completo (R$ 27,00)
+      };
+
+      document.querySelectorAll('a[data-offer="somente-o-livro"]').forEach((btn) => {
+        btn.setAttribute('href', CHECKOUT_URLS.bookOnly);
+      });
+      document.querySelectorAll('a[data-offer="pacote-completo"]').forEach((btn) => {
+        btn.setAttribute('href', CHECKOUT_URLS.completePackage);
+      });
       
       /* 1. SCROLL REVEAL VIA INTERSECTION OBSERVER */
       const revealElements = document.querySelectorAll('.reveal');

@@ -1,7 +1,15 @@
-import React, { useState } from 'react';
-import { CHECKOUT_URL, IMAGES } from '../constants';
+import React from 'react';
+import { IMAGES } from '../constants';
 
 export const Hero: React.FC = () => {
+  const scrollToOffer = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const element = document.getElementById('oferta');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <section className="relative overflow-hidden pt-6 sm:pt-14 pb-16 sm:pb-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -39,9 +47,8 @@ export const Hero: React.FC = () => {
             {/* Primary CTA */}
             <div className="mt-6 sm:mt-10 flex flex-col sm:items-start">
               <a
-                href={CHECKOUT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#oferta"
+                onClick={scrollToOffer}
                 className="cta-pulse w-full sm:w-auto min-h-[52px] inline-flex items-center justify-center text-center px-6 sm:px-8 py-3.5 sm:py-4.5 text-sm xs:text-base sm:text-lg font-bold text-[#FDFBF7] bg-[#B23A2E] hover:bg-[#8C2C22] rounded-[4px] transition-all duration-200 shadow-md shadow-[#B23A2E]/25 active:scale-[0.98]"
               >
                 Quero as 100 receitas da Mestra Lin →

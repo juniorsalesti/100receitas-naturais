@@ -29,7 +29,7 @@ export const Bonus: React.FC = () => {
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center">
           <span className="inline-block text-xs sm:text-sm font-semibold tracking-widest text-[#B23A2E] uppercase mb-1.5 sm:mb-2">
-            Comprando hoje você também recebe
+            Inclusos no Pacote Completo (R$ 27,00)
           </span>
           <h2 className="font-serif-display text-2xl xs:text-3xl sm:text-4xl font-bold text-[#20261F] tracking-tight leading-tight">
             3 bônus para você sair do zero direto pro resultado
@@ -74,7 +74,7 @@ export const Bonus: React.FC = () => {
         {/* Total Value Banner */}
         <div className="mt-8 sm:mt-12 bg-[#1D3A32] text-[#F6F1E4] p-4.5 sm:p-6 rounded-[4px] text-center border border-[#3E6259] shadow-md max-w-3xl mx-auto">
           <p className="text-xs xs:text-sm sm:text-base font-normal leading-relaxed">
-            Os bônus juntos valem <strong className="font-bold text-[#B8912F] text-sm xs:text-base sm:text-lg">R$ 161</strong> — e estão inclusos hoje, sem custo adicional, junto com as 100 receitas.
+            Os bônus juntos valem <strong className="font-bold text-[#B8912F] text-sm xs:text-base sm:text-lg">R$ 161</strong> — e estão inclusos hoje, sem custo adicional, na opção <strong className="font-bold text-[#FDFBF7]">Pacote Completo de R$ 27,00</strong>.
           </p>
         </div>
 
