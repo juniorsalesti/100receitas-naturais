@@ -11,9 +11,9 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section className="relative overflow-hidden pt-6 sm:pt-14 pb-16 sm:pb-20">
+    <section className="relative overflow-hidden pt-5 sm:pt-12 pb-10 sm:pb-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
           
           {/* Left Column: Copy & Actions */}
           <div className="lg:col-span-7 flex flex-col justify-center">

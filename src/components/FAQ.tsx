@@ -36,11 +36,11 @@ export const FAQ: React.FC = () => {
   };
 
   return (
-    <section className="py-14 sm:py-24 bg-[#F6F1E4] relative">
+    <section className="py-10 sm:py-16 bg-[#F6F1E4] relative">
       <div className="max-w-4xl mx-auto px-3.5 sm:px-6">
         
         {/* Header */}
-        <div className="text-center mb-8 sm:mb-16">
+        <div className="text-center mb-7 sm:mb-10">
           <span className="inline-block text-xs sm:text-sm font-semibold tracking-widest text-[#3E6259] uppercase mb-1.5 sm:mb-2">
             Antes de comprar
           </span>

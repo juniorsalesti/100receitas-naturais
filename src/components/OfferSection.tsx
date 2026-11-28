@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { CHECKOUT_URLS, IMAGES } from '../constants';
+import { CHECKOUT_URLS } from '../constants';
 
 export const OfferSection: React.FC = () => {
   // Pure JS memory countdown timer (restarts on page load)
@@ -19,38 +19,17 @@ export const OfferSection: React.FC = () => {
   const formatDigits = (num: number) => String(num).padStart(2, '0');
 
   return (
-    <section id="oferta" className="py-14 sm:py-24 bg-[#20261F] text-[#F6F1E4] relative overflow-hidden">
+    <section id="oferta" className="py-12 sm:py-18 bg-[#20261F] text-[#F6F1E4] relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-3.5 sm:px-6">
         
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-6 sm:mb-12">
+        <div className="max-w-3xl mx-auto text-center mb-8 sm:mb-12">
           <span className="inline-block text-xs sm:text-sm font-semibold tracking-widest text-[#B8912F] uppercase mb-1.5 sm:mb-2">
             A oferta de hoje
           </span>
           <h2 className="font-serif-display text-2xl xs:text-3xl sm:text-4xl lg:text-5xl font-bold text-[#F6F1E4] tracking-tight leading-tight">
             Escolha como quer levar as 100 receitas hoje
           </h2>
-        </div>
-
-        {/* Product Mockup Image */}
-        <div className="max-w-md mx-auto mb-8 sm:mb-14 flex justify-center min-h-[260px] xs:min-h-[300px] sm:min-h-[380px] items-center">
-          <div className="relative group w-full flex justify-center">
-            <div className="absolute inset-0 bg-[#3E6259]/20 blur-2xl rounded-full transform group-hover:scale-105 transition-transform" />
-            <img
-              src={IMAGES.productMockup.src}
-              alt="Mockup do Guia da Saúde Natural Chinesa - 100 Receitas e Bônus"
-              width={IMAGES.productMockup.width}
-              height={IMAGES.productMockup.height}
-              decoding="async"
-              className="relative w-full max-w-[270px] xs:max-w-[320px] sm:max-w-[380px] h-auto object-contain rounded-[6px] shadow-2xl filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.5)]"
-              onError={(e) => {
-                const target = e.currentTarget as HTMLImageElement;
-                if (target.src !== IMAGES.productMockup.local) {
-                  target.src = IMAGES.productMockup.local;
-                }
-              }}
-            />
-          </div>
         </div>
 
         {/* Dual Offer Pricing Cards */}
@@ -91,7 +70,7 @@ export const OfferSection: React.FC = () => {
                 <div className="space-y-3 py-5 sm:py-6">
                   <div className="flex items-start gap-2.5 sm:gap-3 text-sm sm:text-base font-semibold text-[#20261F]">
                     <span className="text-[#3E6259] font-bold text-base shrink-0 mt-0.5">✓</span>
-                    <span>Livro principal em PDF.</span>
+                    <span>100 Receitas Tradicionais da Mestra Lin (PDF).</span>
                   </div>
                   <div className="flex items-start gap-2.5 sm:gap-3 text-xs sm:text-sm text-[#6B6350]">
                     <span className="font-bold text-sm shrink-0 mt-0.5">—</span>
@@ -119,7 +98,7 @@ export const OfferSection: React.FC = () => {
           </div>
 
           {/* Card 2 — Pacote Completo (Highlighted) */}
-          <div className="relative bg-[#F6F1E4] text-[#20261F] rounded-[6px] border-2 border-[#B8912F] shadow-2xl shadow-[#B8912F]/20 overflow-hidden flex flex-col justify-between lg:scale-[1.02]">
+          <div className="relative bg-[#F6F1E4] text-[#20261F] rounded-[6px] border-2 border-[#B8912F] shadow-2xl shadow-[#B8912F]/25 overflow-hidden flex flex-col justify-between lg:scale-[1.03]">
             <div>
               {/* Top Banner with Visual Seal */}
               <div className="bg-[#1D3A32] text-[#FDFBF7] py-3.5 px-4 flex flex-wrap items-center justify-center gap-2.5 border-b border-[#B8912F]">
@@ -142,14 +121,17 @@ export const OfferSection: React.FC = () => {
                 </div>
 
                 {/* Price Presentation */}
-                <div className="py-5 sm:py-6 text-center bg-[#EFE7D2]/60 -mx-5 xs:-mx-6 sm:-mx-8 px-5 xs:px-6 sm:px-8 border-b border-[#DCD3BB]">
+                <div className="py-5 sm:py-6 text-center bg-[#EFE7D2]/70 -mx-5 xs:-mx-6 sm:-mx-8 px-5 xs:px-6 sm:px-8 border-b border-[#DCD3BB]">
                   <div className="flex items-baseline justify-center gap-2">
                     <span className="text-xs sm:text-sm font-semibold uppercase text-[#6B6350]">Por apenas</span>
                     <span className="font-serif-display text-4xl sm:text-5xl md:text-6xl font-bold text-[#B23A2E] tracking-tight">
                       R$ 27,00
                     </span>
                   </div>
-                  <div className="mt-1.5 text-xs sm:text-[13px] text-[#6B6350] font-medium">
+                  <div className="mt-2 inline-block bg-[#1D3A32] text-[#F6F1E4] text-xs sm:text-[13px] font-semibold px-3 py-1 rounded-[3px] border border-[#3E6259]">
+                    Por apenas <span className="text-[#B8912F] font-bold">R$ 17,00 a mais</span> você recebe os três bônus
+                  </div>
+                  <div className="mt-2 text-xs sm:text-[13px] text-[#6B6350] font-medium">
                     Pagamento único · Pix, cartão ou boleto
                   </div>
                 </div>
@@ -219,4 +201,3 @@ export const OfferSection: React.FC = () => {
     </section>
   );
 };
-

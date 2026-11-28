@@ -26,11 +26,11 @@ const TESTIMONIALS = [
 
 export const Testimonials: React.FC = () => {
   return (
-    <section className="py-14 sm:py-24 bg-[#F6F1E4] relative">
+    <section className="py-12 sm:py-18 bg-[#F6F1E4] relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         
         {/* Header */}
-        <div className="max-w-3xl mx-auto text-center mb-8 sm:mb-16">
+        <div className="max-w-3xl mx-auto text-center mb-7 sm:mb-12">
           <span className="inline-block text-xs sm:text-sm font-semibold tracking-widest text-[#3E6259] uppercase mb-1.5 sm:mb-2">
             Quem já aplicou
           </span>
@@ -40,11 +40,11 @@ export const Testimonials: React.FC = () => {
         </div>
 
         {/* 3 Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4.5 sm:gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
           {TESTIMONIALS.map((t, idx) => (
             <div
               key={idx}
-              className="bg-[#EFE7D2] border border-[#DCD3BB] p-5 sm:p-7 rounded-[4px] shadow-sm flex flex-col justify-between"
+              className="bg-[#EFE7D2] border border-[#DCD3BB] p-5 sm:p-6 rounded-[4px] shadow-sm flex flex-col justify-between"
             >
               <div>
                 {/* 5 Stars */}

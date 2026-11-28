@@ -551,16 +551,26 @@
     }
 
     /* -------------------------------------------------------------
-       7. INSIDE THE BOOK (DENTRO DO LIVRO)
+       7. O QUE VOCÊ VAI RECEBER (CAPÍTULOS + MOCKUP + BÔNUS + PRA QUEM É)
        ------------------------------------------------------------- */
     .inside-section {
-      padding: 80px 0;
-      background-color: var(--paper);
+      padding: 60px 0;
+      background-color: var(--paper-2);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .receive-intro-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 36px;
     }
 
     .inside-header {
       max-width: 760px;
-      margin-bottom: 48px;
+      margin-bottom: 0;
     }
 
     .inside-header .eyebrow {
@@ -577,16 +587,29 @@
       font-size: 1rem;
     }
 
+    .receive-mockup {
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .receive-mockup img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.16);
+    }
+
     .grid-2x2 {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 24px;
+      gap: 20px;
     }
 
     .inside-card {
-      background-color: var(--paper-2);
+      background-color: var(--paper);
       border: 1px solid var(--line);
-      padding: 32px;
+      padding: 24px;
       border-radius: 4px;
       display: flex;
       flex-direction: column;
@@ -597,7 +620,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       gap: 8px;
     }
 
@@ -631,20 +654,20 @@
     }
 
     .inside-card h3 {
-      font-size: 1.2rem;
-      margin-bottom: 10px;
+      font-size: 1.15rem;
+      margin-bottom: 8px;
       line-height: 1.35;
     }
 
     .inside-card p {
       color: var(--ink-soft);
       font-size: 0.9375rem;
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
     .inside-card-footer {
-      margin-top: 24px;
-      padding-top: 16px;
+      margin-top: 18px;
+      padding-top: 12px;
       border-top: 1px solid rgba(220, 211, 187, 0.8);
       font-size: 0.75rem;
       font-weight: 600;
@@ -652,54 +675,31 @@
     }
 
     /* -------------------------------------------------------------
-       8. WHO TEACHES (QUEM ENSINA)
+       8. WHO TEACHES (QUEM ENSINA - COMPACTO NA SEÇÃO 1)
        ------------------------------------------------------------- */
     .teacher-section {
       background-color: var(--paper-2);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      padding: 80px 0;
+      padding: 48px 0;
     }
 
-    .teacher-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .teacher-visual {
-      position: relative;
-      max-width: 360px;
+    .teacher-card {
+      max-width: 920px;
       margin: 0 auto;
-    }
-
-    .teacher-frame {
       background-color: var(--paper);
       border: 1px solid var(--line);
-      padding: 10px;
-      border-radius: 4px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+      border-radius: 6px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
     }
 
-    .teacher-frame img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 3px;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-    }
-
-    .teacher-seal-badge {
-      position: absolute;
-      bottom: -16px;
-      right: -16px;
-      width: 56px;
-      height: 56px;
-      font-size: 1.75rem;
-      border: 2px solid var(--paper);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    .teacher-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
     }
 
     .teacher-content .eyebrow {
@@ -707,29 +707,29 @@
     }
 
     .teacher-content h2 {
-      font-size: 2rem;
-      margin-bottom: 24px;
+      font-size: 1.85rem;
+      margin-bottom: 0;
     }
 
     .teacher-content p {
       font-size: 0.9375rem;
       color: var(--ink-soft);
-      line-height: 1.7;
-      margin-bottom: 18px;
+      line-height: 1.65;
+      margin-bottom: 14px;
     }
 
     .teacher-quote {
-      margin: 24px 0;
-      padding: 14px 20px;
+      margin: 18px 0;
+      padding: 14px 18px;
       border-left: 4px solid var(--gold);
-      background-color: rgba(246, 241, 228, 0.65);
+      background-color: rgba(239, 231, 210, 0.65);
       border-radius: 0 4px 4px 0;
     }
 
     .teacher-quote p {
       font-family: var(--font-display);
       font-style: italic;
-      font-size: 1.0625rem;
+      font-size: 1.05rem;
       color: var(--ink);
       font-weight: 500;
       margin-bottom: 6px;
@@ -745,31 +745,32 @@
     }
 
     /* -------------------------------------------------------------
-       9. BONUS (BÔNUS)
+       9. BONUS (SUBSEÇÃO DENTRO DE O QUE VOCÊ VAI RECEBER)
        ------------------------------------------------------------- */
-    .bonus-section {
-      padding: 80px 0;
-      background-color: var(--paper);
+    .receive-subblock {
+      margin-top: 48px;
+      padding-top: 44px;
+      border-top: 1px solid var(--line);
     }
 
     .bonus-header {
       text-align: center;
       max-width: 760px;
-      margin: 0 auto 48px auto;
+      margin: 0 auto 32px auto;
     }
 
     .bonus-header .eyebrow {
       color: var(--cinnabar);
     }
 
-    .bonus-header h2 {
-      font-size: 2rem;
+    .bonus-header h3 {
+      font-size: 1.875rem;
     }
 
     .bonus-card {
-      background-color: var(--paper-2);
+      background-color: var(--paper);
       border: 1px solid var(--line);
-      padding: 28px;
+      padding: 24px;
       border-radius: 4px;
       display: flex;
       flex-direction: column;
@@ -780,7 +781,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .bonus-tag {
@@ -799,20 +800,20 @@
       color: var(--muted);
     }
 
-    .bonus-card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 10px;
+    .bonus-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
     }
 
     .bonus-card p {
       font-size: 0.875rem;
       color: var(--ink-soft);
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
     .bonus-card-price {
-      margin-top: 24px;
-      padding-top: 14px;
+      margin-top: 20px;
+      padding-top: 12px;
       border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
@@ -828,58 +829,51 @@
     }
 
     .bonus-total-banner {
-      margin-top: 40px;
+      margin-top: 28px;
       background-color: var(--jade-deep);
       color: var(--paper);
-      padding: 20px;
+      padding: 18px 20px;
       border-radius: 4px;
       text-align: center;
       border: 1px solid var(--jade);
       max-width: 760px;
       margin-left: auto;
       margin-right: auto;
-      font-size: 1rem;
+      font-size: 0.95rem;
     }
 
     .bonus-total-banner strong {
       color: var(--gold);
-      font-size: 1.125rem;
+      font-size: 1.0625rem;
     }
 
     /* -------------------------------------------------------------
-       10. FOR WHOM (PRA QUEM É)
+       10. FOR WHOM (PRA QUEM É - SUBSEÇÃO DENTRO DE O QUE VOCÊ VAI RECEBER)
        ------------------------------------------------------------- */
-    .target-section {
-      background-color: var(--paper-2);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 80px 0;
-    }
-
     .target-header {
       text-align: center;
       max-width: 760px;
-      margin: 0 auto 48px auto;
+      margin: 0 auto 32px auto;
     }
 
     .target-header .eyebrow {
       color: var(--jade);
     }
 
-    .target-header h2 {
-      font-size: 2rem;
+    .target-header h3 {
+      font-size: 1.875rem;
     }
 
     .target-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 32px;
+      gap: 24px;
       max-width: 980px;
       margin: 0 auto;
     }
 
     .target-box {
-      padding: 32px;
+      padding: 24px;
       border-radius: 4px;
     }
 
@@ -897,35 +891,35 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding-bottom: 16px;
-      margin-bottom: 20px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
       border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .target-box-title .icon {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 9999px;
       color: #FFF;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.95rem;
       flex-shrink: 0;
     }
 
     .target-box.yes .icon { background-color: var(--jade); }
     .target-box.no .icon { background-color: var(--cinnabar); }
 
-    .target-box.yes h3 { color: var(--jade-deep); font-size: 1.25rem; }
-    .target-box.no h3 { color: var(--cinnabar-deep); font-size: 1.25rem; }
+    .target-box.yes h4 { color: var(--jade-deep); font-size: 1.1875rem; }
+    .target-box.no h4 { color: var(--cinnabar-deep); font-size: 1.1875rem; }
 
     .target-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .target-list li {
@@ -950,14 +944,14 @@
        11. TESTIMONIALS (DEPOIMENTOS)
        ------------------------------------------------------------- */
     .testimonials-section {
-      padding: 80px 0;
+      padding: 60px 0;
       background-color: var(--paper);
     }
 
     .testimonials-header {
       text-align: center;
       max-width: 760px;
-      margin: 0 auto 48px auto;
+      margin: 0 auto 36px auto;
     }
 
     .testimonials-header .eyebrow {
@@ -971,7 +965,7 @@
     .testimonial-card {
       background-color: var(--paper-2);
       border: 1px solid var(--line);
-      padding: 28px;
+      padding: 24px;
       border-radius: 4px;
       display: flex;
       flex-direction: column;
@@ -1228,6 +1222,22 @@
     .price-current-row .price-val--basic {
       color: var(--ink);
       font-size: 2.75rem;
+    }
+
+    .offer-diff-pill {
+      display: inline-block;
+      margin-top: 10px;
+      background-color: var(--jade-deep);
+      color: var(--paper);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 3px;
+      border: 1px solid var(--jade);
+    }
+
+    .offer-diff-pill strong {
+      color: var(--gold);
     }
 
     .price-note {
@@ -1748,6 +1758,11 @@
         gap: 56px;
       }
 
+      .receive-intro-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 44px;
+      }
+
       .target-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -2008,79 +2023,19 @@
     </div>
   </section>
 
-  <!-- MARQUEE TICKER (FAIXA DE PROVA SOCIAL) -->
-  <div class="marquee-wrapper">
-    <div class="marquee-track">
-      <!-- Group 1 -->
-      <div class="marquee-group">
-        <div class="marquee-item"><span class="seal-char">林</span><span>Inchaço e retenção</span></div>
-        <div class="marquee-item"><span class="seal-char">林</span><span>Digestão travada</span></div>
-        <div class="marquee-item"><span class="seal-char">林</span><span>Disposição e energia</span></div>
-        <div class="marquee-item"><span class="seal-char">林</span><span>Noites de sono tranquilas</span></div>
-        <div class="marquee-item"><span class="seal-char">林</span><span>Receitas centenárias</span></div>
-      </div>
-      <!-- Group 2 (duplicate) -->
-      <div class="marquee-group" aria-hidden="true">
-        <div class="marquee-item"><span class="seal-char">林</span><span>Inchaço e retenção</span></div>
-        <div class="marquee-item"><span class="seal-char">林</span><span>Digestão travada</span></div>
-        <div class="marquee-item"><span class="seal-char">林</span><span>Disposição e energia</span></div>
-        <div class="marquee-item"><span class="seal-char">林</span><span>Noites de sono tranquilas</span></div>
-        <div class="marquee-item"><span class="seal-char">林</span><span>Receitas centenárias</span></div>
-      </div>
-      <!-- Group 3 (duplicate) -->
-      <div class="marquee-group" aria-hidden="true">
-        <div class="marquee-item"><span class="seal-char">林</span><span>Inchaço e retenção</span></div>
-        <div class="marquee-item"><span class="seal-char">林</span><span>Digestão travada</span></div>
-        <div class="marquee-item"><span class="seal-char">林</span><span>Disposição e energia</span></div>
-        <div class="marquee-item"><span class="seal-char">林</span><span>Noites de sono tranquilas</span></div>
-        <div class="marquee-item"><span class="seal-char">林</span><span>Receitas centenárias</span></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PAIN AGITATION (SEÇÃO DE AGITAÇÃO DA DOR) -->
-  <section class="agitation-section">
+  <!-- 2. O QUE VAI RECEBER (100 RECEITAS + MOCKUP + 10 CAPÍTULOS + 3 BÔNUS) -->
+  <section id="o-que-voce-vai-receber" class="inside-section">
     <div class="container">
-      <div class="agitation-header reveal">
-        <span class="eyebrow">Pare tudo por 1 minuto</span>
-        <h2>Você já tentou de tudo. O problema nunca foi sua força de vontade.</h2>
-        <p>A maioria das mulheres cai em uma destas três armadilhas — e nenhuma delas cuida da raiz do inchaço, da digestão travada ou das noites mal dormidas.</p>
-      </div>
-
-      <div class="cards-grid-3">
-        <!-- 01 -->
-        <div class="agitation-card reveal">
-          <div class="num">01</div>
-          <h3>Comprimido pra tudo</h3>
-          <p>Um remédio esconde o sintoma e abre espaço pra outro aparecer. Em pouco tempo você toma três, quatro, e a causa continua lá.</p>
+      <div class="receive-intro-grid reveal">
+        <div class="inside-header">
+          <span class="eyebrow">O que você vai receber · Dentro do livro</span>
+          <h2>100 receitas divididas em 10 capítulos práticos</h2>
+          <p>Cada capítulo aborda um sintoma específico com receitas detalhadas: ingredientes fáceis de achar, modo de preparo exato, melhor horário para tomar e contraindicações.</p>
         </div>
-        <!-- 02 -->
-        <div class="agitation-card reveal">
-          <div class="num">02</div>
-          <h3>Chá de caixinha do mercado</h3>
-          <p>Quase todo o peso é folha seca sem princípio ativo relevante. Você toma trinta dias, não sente nada, e conclui que &ldquo;chá não funciona&rdquo;.</p>
-        </div>
-        <!-- 03 -->
-        <div class="agitation-card reveal">
-          <div class="num">03</div>
-          <h3>Receita solta da internet</h3>
-          <p>Sem saber a dose certa, o horário certo e quem não pode tomar, você vira cobaia de si mesma — e às vezes o quadro piora.</p>
-        </div>
-      </div>
 
-      <div class="agitation-quote reveal">
-        <p>&ldquo;A raiz é o que a Medicina Chinesa já sabia há 3 mil anos: alimento, planta e ritual — na dose certa, no momento certo. É exatamente isso que está dentro das 100 receitas da Mestra Lin.&rdquo;</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- INSIDE THE BOOK (DENTRO DO LIVRO) -->
-  <section class="inside-section">
-    <div class="container">
-      <div class="inside-header reveal">
-        <span class="eyebrow">Dentro do livro</span>
-        <h2>100 receitas divididas em 10 capítulos práticos</h2>
-        <p>Cada capítulo aborda um sintoma específico com receitas detalhadas: ingredientes fáceis de achar, modo de preparo exato, melhor horário para tomar e contraindicações.</p>
+        <div class="receive-mockup">
+          <img src="https://i.ibb.co/N6KCJSrh/Guia-da-Sa-de-Natural-Chinesa.png" decoding="async" onerror="this.onerror=null;this.src='/images/Guia-da-Sa-de-Natural-Chinesa.png';" alt="Mockup do Guia da Saúde Natural Chinesa - 100 Receitas e Bônus" width="380" height="570">
+        </div>
       </div>
 
       <div class="grid-2x2">
@@ -2214,174 +2169,73 @@
           <div class="inside-card-footer">✓ Receitas com dosagem, modo de preparo e contraindicações</div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- WHO TEACHES (QUEM ENSINA) -->
-  <section class="teacher-section">
-    <div class="container">
-      <div class="teacher-grid">
-        
-        <!-- Photo with Seal -->
-        <div class="teacher-visual reveal">
-          <div class="teacher-frame">
-            <img src="https://i.ibb.co/JwQjbZ98/livro-novo.png" decoding="async" onerror="this.onerror=null;this.src='/images/livro-novo.png';" alt="Mestra Lin segurando o livro de receitas tradicionais" width="400" height="500">
-          </div>
-          <div class="seal teacher-seal-badge">林</div>
+      <!-- Sub-bloco 2.3: Apresentação dos 3 bônus -->
+      <div class="receive-subblock">
+        <div class="bonus-header reveal">
+          <span class="eyebrow">Inclusos no Pacote Completo (R$ 27,00)</span>
+          <h3>3 bônus para você sair do zero direto pro resultado</h3>
         </div>
 
-        <!-- Content -->
-        <div class="teacher-content reveal">
-          <span class="eyebrow">Quem ensina</span>
-          <h2>A Mestra Lin aprendeu o que sabe antes de aprender a ler.</h2>
-          
-          <p>Desde criança, ao lado da avó, a Mestra Lin observava quais raízes aliviavam a dor, qual chá acalmava o sono e qual receita desinchava o corpo depois de um dia inteiro de trabalho no campo. Não era teoria — era o que a família usava havia gerações, muito antes de existir uma farmácia por perto.</p>
-
-          <div class="teacher-quote">
-            <p>&ldquo;Eu não ensino remédio milagroso. Ensino o que minha avó fazia quando não tinha outra opção — e que continua funcionando.&rdquo;</p>
-            <span>— Mestra Lin</span>
-          </div>
-
-          <p>Depois de décadas levando essas receitas para quem passava por ela, a Mestra Lin reuniu as 100 fórmulas que mais pediam de volta em um único material — organizado, com dose certa e contraindicações claras, para você aplicar em casa hoje.</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- BONUS (BÔNUS) -->
-  <section class="bonus-section">
-    <div class="container">
-      <div class="bonus-header reveal">
-        <span class="eyebrow">Inclusos no Pacote Completo (R$ 27,00)</span>
-        <h2>3 bônus para você sair do zero direto pro resultado</h2>
-      </div>
-
-      <div class="cards-grid-3">
-        <!-- Bonus 1 -->
-        <div class="bonus-card reveal">
-          <div>
-            <div class="bonus-card-top">
-              <span class="bonus-tag">BÔNUS 1</span>
-              <span class="bonus-note">Vendido separadamente</span>
+        <div class="cards-grid-3">
+          <!-- Bonus 1 -->
+          <div class="bonus-card reveal">
+            <div>
+              <div class="bonus-card-top">
+                <span class="bonus-tag">BÔNUS 1</span>
+                <span class="bonus-note">Vendido separadamente</span>
+              </div>
+              <h4>Plano de 30 Dias</h4>
+              <p>Seu mês inteiro organizado receita por receita — semana a semana — pra você só seguir, sem precisar decidir nada sozinha.</p>
             </div>
-            <h3>Plano de 30 Dias</h3>
-            <p>Seu mês inteiro organizado receita por receita — semana a semana — pra você só seguir, sem precisar decidir nada sozinha.</p>
+            <div class="bonus-card-price">
+              <span>Valor regular:</span>
+              <strong>R$ 67</strong>
+            </div>
           </div>
-          <div class="bonus-card-price">
-            <span>Valor regular:</span>
-            <strong>R$ 67</strong>
+
+          <!-- Bonus 2 -->
+          <div class="bonus-card reveal">
+            <div>
+              <div class="bonus-card-top">
+                <span class="bonus-tag">BÔNUS 2</span>
+                <span class="bonus-note">Vendido separadamente</span>
+              </div>
+              <h4>Guia dos Chás</h4>
+              <p>O passo a passo certo de tempo de infusão, temperatura da água e quantidade de folhas pra cada chá render o máximo efeito.</p>
+            </div>
+            <div class="bonus-card-price">
+              <span>Valor regular:</span>
+              <strong>R$ 47</strong>
+            </div>
+          </div>
+
+          <!-- Bonus 3 -->
+          <div class="bonus-card reveal">
+            <div>
+              <div class="bonus-card-top">
+                <span class="bonus-tag">BÔNUS 3</span>
+                <span class="bonus-note">Vendido separadamente</span>
+              </div>
+              <h4>Saúde e Autocuidado na Horta</h4>
+              <p>Como cultivar em casa as ervas mais usadas nas receitas — mesmo em vaso pequeno — pra você ter ingrediente fresco sempre à mão.</p>
+            </div>
+            <div class="bonus-card-price">
+              <span>Valor regular:</span>
+              <strong>R$ 47</strong>
+            </div>
           </div>
         </div>
 
-        <!-- Bonus 2 -->
-        <div class="bonus-card reveal">
-          <div>
-            <div class="bonus-card-top">
-              <span class="bonus-tag">BÔNUS 2</span>
-              <span class="bonus-note">Vendido separadamente</span>
-            </div>
-            <h3>Guia dos Chás</h3>
-            <p>O passo a passo certo de tempo de infusão, temperatura da água e quantidade de folhas pra cada chá render o máximo efeito.</p>
-          </div>
-          <div class="bonus-card-price">
-            <span>Valor regular:</span>
-            <strong>R$ 47</strong>
-          </div>
-        </div>
-
-        <!-- Bonus 3 -->
-        <div class="bonus-card reveal">
-          <div>
-            <div class="bonus-card-top">
-              <span class="bonus-tag">BÔNUS 3</span>
-              <span class="bonus-note">Vendido separadamente</span>
-            </div>
-            <h3>Saúde e Autocuidado na Horta</h3>
-            <p>Como cultivar em casa as ervas mais usadas nas receitas — mesmo em vaso pequeno — pra você ter ingrediente fresco sempre à mão.</p>
-          </div>
-          <div class="bonus-card-price">
-            <span>Valor regular:</span>
-            <strong>R$ 47</strong>
-          </div>
+        <div class="bonus-total-banner reveal">
+          Os bônus juntos valem <strong>R$ 161</strong> — e estão inclusos hoje, sem custo adicional, na opção <strong>Pacote Completo de R$ 27,00</strong>.
         </div>
       </div>
 
-      <div class="bonus-total-banner reveal">
-        Os bônus juntos valem <strong>R$ 161</strong> — e estão inclusos hoje, sem custo adicional, na opção <strong>Pacote Completo de R$ 27,00</strong>.
-      </div>
     </div>
   </section>
 
-  <!-- FOR WHOM (PRA QUEM É) -->
-  <section class="target-section">
-    <div class="container">
-      <div class="target-header reveal">
-        <span class="eyebrow">Pra quem é</span>
-        <h2>Isso aqui é pra você — ou não é?</h2>
-      </div>
-
-      <div class="target-grid">
-        <!-- YES -->
-        <div class="target-box yes reveal">
-          <div class="target-box-title">
-            <div class="icon">✓</div>
-            <h3>As 100 receitas são pra você que:</h3>
-          </div>
-          <ul class="target-list">
-            <li>
-              <span class="bullet">✓</span>
-              <span>Já cansou de gastar com remédio e ver o mesmo sintoma voltar em pouco tempo</span>
-            </li>
-            <li>
-              <span class="bullet">✓</span>
-              <span>Acorda inchada, mal digere ou vive sem energia há meses (ou anos)</span>
-            </li>
-            <li>
-              <span class="bullet">✓</span>
-              <span>Prefere cuidar do corpo com o que a natureza oferece, de forma consciente</span>
-            </li>
-            <li>
-              <span class="bullet">✓</span>
-              <span>Quer uma rotina simples de seguir — não uma dieta restritiva</span>
-            </li>
-            <li>
-              <span class="bullet">✓</span>
-              <span>Já ouviu de alguém mais velho um chá que funcionou, e quer o conhecimento certo pra usar em casa</span>
-            </li>
-          </ul>
-        </div>
-
-        <!-- NO -->
-        <div class="target-box no reveal">
-          <div class="target-box-title">
-            <div class="icon">✕</div>
-            <h3>Não é pra você se:</h3>
-          </div>
-          <ul class="target-list">
-            <li>
-              <span class="bullet">✕</span>
-              <span>Você busca uma &ldquo;cura milagrosa&rdquo; em 3 dias</span>
-            </li>
-            <li>
-              <span class="bullet">✕</span>
-              <span>Você não está disposta a seguir uma rotina simples, ainda que por poucos minutos ao dia</span>
-            </li>
-            <li>
-              <span class="bullet">✕</span>
-              <span>Você acredita que remédio de tarja preta resolve tudo sem nenhuma consequência</span>
-            </li>
-            <li>
-              <span class="bullet">✕</span>
-              <span>Você quer trocar acompanhamento médico por receita caseira, em vez de usar as duas coisas juntas</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS (DEPOIMENTOS) -->
+  <!-- 3. DEPOIMENTOS -->
   <section class="testimonials-section">
     <div class="container">
       <div class="testimonials-header reveal">
@@ -2438,17 +2292,12 @@
     </div>
   </section>
 
-  <!-- OFFER SECTION (OFERTA) -->
-  <section id="oferta" class="offer-section">
+  <!-- 4. OFERTA -->
+  <section id="oferta" class="offer-section" style="padding: 60px 0;">
     <div class="container">
       <div class="offer-header reveal">
         <span class="eyebrow">A oferta de hoje</span>
         <h2>Escolha como quer levar as 100 receitas hoje</h2>
-      </div>
-
-      <!-- Product Mockup Image -->
-      <div class="product-mockup-wrapper reveal">
-        <img src="https://i.ibb.co/N6KCJSrh/Guia-da-Sa-de-Natural-Chinesa.png" decoding="async" onerror="this.onerror=null;this.src='/images/Guia-da-Sa-de-Natural-Chinesa.png';" alt="Mockup do Guia da Saúde Natural Chinesa - 100 Receitas e Bônus" width="380" height="570" style="max-width: 380px; width: 100%; height: auto; object-fit: contain;">
       </div>
 
       <!-- Dual Pricing Cards -->
@@ -2477,7 +2326,7 @@
               <ul class="offer-checklist">
                 <li class="main-item">
                   <span class="check">✓</span>
-                  <span>Livro principal em PDF.</span>
+                  <span>100 Receitas Tradicionais da Mestra Lin (PDF).</span>
                 </li>
                 <li class="muted-item">
                   <span>—</span>
@@ -2513,6 +2362,9 @@
                 <div class="price-current-row">
                   <span class="prefix">Por apenas</span>
                   <span class="price-val">R$ 27,00</span>
+                </div>
+                <div class="offer-diff-pill">
+                  Por apenas <strong>R$ 17,00 a mais</strong> você recebe os três bônus
                 </div>
                 <div class="price-note">Pagamento único · Pix, cartão ou boleto</div>
               </div>
@@ -2570,6 +2422,7 @@
         <div class="guarantee-text">
           <h3>Você tem 7 dias pra testar sem risco.</h3>
           <p>Se dentro de 7 dias você achar que as receitas não são pra você, é só pedir reembolso. Devolvemos cada centavo, sem perguntas e sem burocracia. O risco é todo nosso.</p>
+          <p style="margin-top: 10px; font-weight: 600; color: var(--jade-deep);">✓ Garantia válida para as duas opções: Somente o Livro (R$ 10,00) e Pacote Completo (R$ 27,00).</p>
         </div>
       </div>
     </div>
@@ -2647,67 +2500,6 @@
               Você tem 7 dias de garantia incondicional. Basta enviar um e-mail pedindo o reembolso e devolvemos o valor pago, sem perguntas.
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section class="final-cta-section">
-    <div class="container">
-      <div class="final-cta-inner reveal">
-        <h2>Se você chegou até aqui, vale a pena tentar.</h2>
-        <p>Escolha sua opção e leve 100 receitas construídas ao longo de gerações — com dose certa, modo de preparo e contraindicações claras. Se funcionar pra você, é uma rotina pra vida toda. Se não funcionar, você tem 7 dias pra pedir de volta.</p>
-
-        <div class="final-options-grid">
-          <!-- Option 1 -->
-          <div class="final-option-card">
-            <div>
-              <div class="final-option-top">
-                <h3>Somente o Livro</h3>
-                <span class="final-option-price">R$ 10,00</span>
-              </div>
-              <p class="final-option-desc">Acesso às 100 receitas tradicionais da Mestra Lin.</p>
-              <ul class="final-option-list">
-                <li><span class="check">✓</span> <span>Livro principal em PDF.</span></li>
-                <li class="muted-item"><span>—</span> <span>Não inclui os três bônus.</span></li>
-              </ul>
-            </div>
-            <a href="https://pay.kiwify.com.br/o8Lffz8" data-offer="somente-o-livro" target="_blank" rel="noopener noreferrer" class="btn-cta btn-offer-secondary final-cta-btn">
-              QUERO SOMENTE O LIVRO
-            </a>
-          </div>
-
-          <!-- Option 2 -->
-          <div class="final-option-card final-option-card--featured">
-            <div>
-              <div style="margin-bottom: 10px;">
-                <span class="offer-seal-badge">★ MELHOR ESCOLHA</span>
-              </div>
-              <div class="final-option-top">
-                <h3>Pacote Completo</h3>
-                <span class="final-option-price">R$ 27,00</span>
-              </div>
-              <p class="final-option-desc">Leve o livro principal e receba os três bônus exclusivos.</p>
-              <ul class="final-option-list">
-                <li><span class="check">✓</span> <span><strong>100 Receitas Tradicionais da Mestra Lin.</strong></span></li>
-                <li><span class="check">✓</span> <span>Bônus 1 — Plano de 30 Dias.</span></li>
-                <li><span class="check">✓</span> <span>Bônus 2 — Guia dos Chás.</span></li>
-                <li><span class="check">✓</span> <span>Bônus 3 — Saúde e Autocuidado na Horta.</span></li>
-              </ul>
-            </div>
-            <a href="https://pay.kiwify.com.br/y2zl1nb" data-offer="pacote-completo" target="_blank" rel="noopener noreferrer" class="btn-cta final-cta-btn pulse-glow">
-              QUERO O PACOTE COMPLETO
-            </a>
-          </div>
-        </div>
-
-        <div class="final-trust">
-          <span>✓ Pagamento 100% Seguro</span>
-          <span>·</span>
-          <span>✓ 7 Dias de Garantia nas duas opções</span>
-          <span>·</span>
-          <span>✓ Pix, cartão ou boleto</span>
         </div>
       </div>
     </div>

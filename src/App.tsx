@@ -6,17 +6,11 @@
 import React, { useEffect } from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { Marquee } from './components/Marquee';
-import { PainAgitation } from './components/PainAgitation';
-import { InsideBook } from './components/InsideBook';
-import { AboutTeacher } from './components/AboutTeacher';
-import { Bonus } from './components/Bonus';
-import { TargetAudience } from './components/TargetAudience';
+import { WhatYouReceive } from './components/WhatYouReceive';
 import { Testimonials } from './components/Testimonials';
 import { OfferSection } from './components/OfferSection';
 import { Guarantee } from './components/Guarantee';
 import { FAQ } from './components/FAQ';
-import { FinalCTA } from './components/FinalCTA';
 import { Footer } from './components/Footer';
 import { StickyBottomBar } from './components/StickyBottomBar';
 import { PurchaseNotification } from './components/PurchaseNotification';
@@ -69,59 +63,31 @@ export default function App() {
       {/* Header */}
       <Header />
 
-      {/* Hero Section - NEVER HIDDEN, RENDERS IMMEDIATELY */}
       <main>
+        {/* 1. HEADLINE */}
         <Hero />
 
-        {/* Infinite Social Proof Marquee */}
-        <Marquee />
-
-        {/* Pain Agitation Section */}
+        {/* 2. O QUE VAI RECEBER */}
         <div className="reveal-on-scroll reveal-init">
-          <PainAgitation />
+          <WhatYouReceive />
         </div>
 
-        {/* Inside the Book */}
-        <div className="reveal-on-scroll reveal-init">
-          <InsideBook />
-        </div>
-
-        {/* Who Teaches */}
-        <div className="reveal-on-scroll reveal-init">
-          <AboutTeacher />
-        </div>
-
-        {/* Bonus Section */}
-        <div className="reveal-on-scroll reveal-init">
-          <Bonus />
-        </div>
-
-        {/* For Whom / Not For Whom */}
-        <div className="reveal-on-scroll reveal-init">
-          <TargetAudience />
-        </div>
-
-        {/* Testimonials */}
+        {/* 3. DEPOIMENTOS */}
         <div className="reveal-on-scroll reveal-init">
           <Testimonials />
         </div>
 
-        {/* Offer Section */}
+        {/* 4. OFERTA */}
         <OfferSection />
 
-        {/* Guarantee */}
+        {/* 5. GARANTIA */}
         <div className="reveal-on-scroll reveal-init">
           <Guarantee />
         </div>
 
-        {/* FAQ Accordion */}
+        {/* 6. PERGUNTAS FREQUENTES */}
         <div className="reveal-on-scroll reveal-init">
           <FAQ />
-        </div>
-
-        {/* Final Call to Action */}
-        <div className="reveal-on-scroll reveal-init">
-          <FinalCTA />
         </div>
       </main>
 
@@ -136,4 +102,3 @@ export default function App() {
     </div>
   );
 }
-
