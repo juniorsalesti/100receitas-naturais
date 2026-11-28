@@ -1028,18 +1028,48 @@
     .offer-section {
       background-color: var(--ink);
       color: var(--paper);
-      padding: 80px 0;
+      padding: 64px 0;
       position: relative;
+      overflow: hidden;
+    }
+
+    .offer-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.6;
+      background: radial-gradient(ellipse 65% 55% at 68% 45%, rgba(184, 145, 47, 0.16) 0%, rgba(29, 58, 50, 0.25) 45%, transparent 75%);
+    }
+
+    .offer-section > .container {
+      position: relative;
+      z-index: 1;
     }
 
     .offer-header {
       text-align: center;
       max-width: 760px;
-      margin: 0 auto 36px auto;
+      margin: 0 auto 40px auto;
+    }
+
+    .offer-eyebrow-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .offer-eyebrow-line {
+      width: 24px;
+      height: 1px;
+      background-color: rgba(184, 145, 47, 0.7);
+      display: inline-block;
     }
 
     .offer-header .eyebrow {
       color: var(--gold);
+      margin-bottom: 0;
     }
 
     .offer-header h2 {
@@ -1047,27 +1077,13 @@
       font-size: 2.25rem;
     }
 
-    .product-mockup-wrapper {
-      max-width: 400px;
-      margin: 0 auto 40px auto;
-      text-align: center;
-    }
-
-    .product-mockup-wrapper img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 6px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-    }
-
     .offer-cards-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 24px;
-      max-width: 980px;
+      max-width: 1120px;
       margin: 0 auto;
-      align-items: stretch;
+      align-items: center;
     }
 
     .offer-card {
@@ -1084,8 +1100,10 @@
     }
 
     .offer-card--featured {
+      background-color: #FDFBF7;
       border: 2px solid var(--gold);
-      box-shadow: 0 24px 56px rgba(184, 145, 47, 0.25);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      outline: 1px solid rgba(184, 145, 47, 0.35);
     }
 
     .offer-card-top-bar {
@@ -1100,55 +1118,140 @@
     }
 
     .offer-card--featured .offer-card-top-bar {
-      background-color: var(--jade-deep);
+      background: linear-gradient(90deg, #172E28 0%, var(--jade-deep) 50%, #172E28 100%);
       color: #FDFBF7;
-      border-bottom: 1px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       gap: 10px;
-      padding: 14px 16px;
+      padding: 14px 20px;
+    }
+
+    .offer-card--featured .offer-top-note {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--paper-2);
     }
 
     .offer-seal-badge {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       background-color: var(--gold);
       color: var(--ink);
-      padding: 3px 10px;
+      padding: 4px 12px;
       border-radius: 3px;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
     }
 
     .offer-card-body {
-      padding: 28px 24px 0 24px;
+      padding: 24px 24px 0 24px;
     }
 
-    .offer-card-head {
-      text-align: center;
+    .offer-card--featured .offer-card-body {
+      padding: 28px 28px 0 28px;
+    }
+
+    .offer-basic-preview {
+      display: flex;
+      align-items: center;
+      gap: 16px;
       padding-bottom: 20px;
       border-bottom: 1px solid var(--line);
     }
 
-    .offer-card-head h3 {
-      font-size: 1.625rem;
-      color: var(--ink);
-      margin-bottom: 8px;
+    .offer-basic-thumb {
+      width: 82px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background-color: var(--paper-2);
     }
 
-    .offer-card-head p {
-      font-size: 0.9375rem;
+    .offer-basic-thumb img {
+      width: 100%;
+      height: 98px;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+
+    .offer-basic-head {
+      text-align: left;
+    }
+
+    .offer-kicker {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .offer-kicker--featured {
+      color: var(--cinnabar);
+    }
+
+    .offer-basic-head h3,
+    .offer-featured-head h3 {
+      font-size: 1.625rem;
+      color: var(--ink);
+      line-height: 1.15;
+      margin: 4px 0 6px 0;
+    }
+
+    .offer-featured-head h3 {
+      font-size: 1.875rem;
+    }
+
+    .offer-basic-head p,
+    .offer-featured-head p {
+      font-size: 0.9rem;
       color: var(--ink-soft);
-      line-height: 1.5;
+      line-height: 1.45;
+    }
+
+    .offer-featured-showcase {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+    }
+
+    .offer-featured-mockup {
+      width: 156px;
+      flex-shrink: 0;
+      background-color: var(--paper-2);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .offer-featured-mockup img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 3px;
     }
 
     .offer-card-footer {
-      padding: 0 24px 28px 24px;
+      padding: 0 24px 26px 24px;
+    }
+
+    .offer-card--featured .offer-card-footer {
+      padding: 0 28px 28px 28px;
     }
 
     .offer-checklist {
@@ -1156,7 +1259,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding: 22px 0;
+      padding: 20px 0;
     }
 
     .offer-checklist li {
@@ -1169,7 +1272,7 @@
 
     .offer-checklist .main-item {
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
 
     .offer-checklist .muted-item {
@@ -1184,16 +1287,102 @@
       margin-top: 1px;
     }
 
+    .offer-featured-list {
+      padding: 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .offer-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 4px;
+      background-color: var(--paper);
+      border: 1px solid rgba(220, 211, 187, 0.85);
+    }
+
+    .offer-item-row--main {
+      background-color: rgba(239, 231, 210, 0.65);
+      border-color: var(--line);
+    }
+
+    .offer-item-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .offer-item-row--main .offer-item-left {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .offer-item-check {
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .offer-item-row--main .offer-item-check {
+      color: var(--jade);
+    }
+
+    .offer-item-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-size: 0.72rem;
+    }
+
+    .offer-item-tag {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--jade);
+    }
+
+    .offer-item-strike {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .offer-item-included {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--jade-deep);
+    }
+
+    .offer-bonus-total-note {
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--ink-soft);
+      padding-top: 4px;
+    }
+
+    .offer-bonus-total-note strong {
+      color: var(--cinnabar);
+    }
+
     .price-box {
       text-align: center;
-      padding: 22px 0;
+      padding: 20px 0;
       border-bottom: 1px solid var(--line);
     }
 
     .offer-card--featured .price-box {
-      background-color: rgba(239, 231, 210, 0.6);
-      margin: 0 -24px;
-      padding: 22px 24px;
+      background-color: rgba(239, 231, 210, 0.82);
+      margin: 0 -28px;
+      padding: 22px 28px;
     }
 
     .price-current-row {
@@ -1205,18 +1394,24 @@
 
     .price-current-row .prefix {
       font-size: 0.8125rem;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
       color: var(--muted);
+    }
+
+    .offer-card--featured .price-current-row .prefix {
+      color: var(--ink-soft);
     }
 
     .price-current-row .price-val {
       font-family: var(--font-display);
-      font-size: 3rem;
+      font-size: 3.35rem;
       font-weight: 700;
       color: var(--cinnabar);
       line-height: 1;
       letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
     }
 
     .price-current-row .price-val--basic {
@@ -1226,12 +1421,12 @@
 
     .offer-diff-pill {
       display: inline-block;
-      margin-top: 10px;
+      margin-top: 12px;
       background-color: var(--jade-deep);
       color: var(--paper);
-      font-size: 0.78rem;
+      font-size: 0.8125rem;
       font-weight: 600;
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 3px;
       border: 1px solid var(--jade);
     }
@@ -1244,15 +1439,25 @@
       font-size: 0.8125rem;
       color: var(--muted);
       margin-top: 8px;
+      font-weight: 500;
     }
 
     .btn-offer {
       width: 100%;
+      min-height: 54px;
       padding: 16px 20px;
       font-size: 0.95rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .offer-card--featured .btn-offer {
+      min-height: 58px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--cinnabar-deep);
     }
 
     .btn-offer-secondary {
@@ -1768,12 +1973,13 @@
       }
 
       .offer-cards-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 5fr 7fr;
         gap: 32px;
       }
 
-      .offer-card--featured {
-        transform: scale(1.02);
+      .offer-featured-showcase {
+        flex-direction: row;
+        text-align: left;
       }
 
       .final-options-grid {
@@ -2293,10 +2499,14 @@
   </section>
 
   <!-- 4. OFERTA -->
-  <section id="oferta" class="offer-section" style="padding: 60px 0;">
+  <section id="oferta" class="offer-section">
     <div class="container">
       <div class="offer-header reveal">
-        <span class="eyebrow">A oferta de hoje</span>
+        <div class="offer-eyebrow-row">
+          <span class="offer-eyebrow-line" aria-hidden="true"></span>
+          <span class="eyebrow">A oferta de hoje</span>
+          <span class="offer-eyebrow-line" aria-hidden="true"></span>
+        </div>
         <h2>Escolha como quer levar as 100 receitas hoje</h2>
       </div>
 
@@ -2310,9 +2520,22 @@
             </div>
 
             <div class="offer-card-body">
-              <div class="offer-card-head">
-                <h3>Somente o Livro</h3>
-                <p>Acesso às 100 receitas tradicionais da Mestra Lin.</p>
+              <div class="offer-basic-preview">
+                <div class="offer-basic-thumb">
+                  <img
+                    src="https://i.ibb.co/JwQjbZ98/livro-novo.png"
+                    alt="Livro 100 Receitas Tradicionais da Mestra Lin"
+                    width="480"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="offer-basic-head">
+                  <span class="offer-kicker">Livro Principal</span>
+                  <h3>Somente o Livro</h3>
+                  <p>Acesso às 100 receitas tradicionais da Mestra Lin.</p>
+                </div>
               </div>
 
               <div class="price-box">
@@ -2348,14 +2571,27 @@
         <div class="offer-card offer-card--featured reveal">
           <div>
             <div class="offer-card-top-bar">
-              <span class="offer-seal-badge">★ MELHOR ESCOLHA</span>
-              <span>Acesso imediato após confirmação</span>
+              <span class="offer-seal-badge">★ MELHOR ESCOLHA · MAIS VANTAJOSO</span>
+              <span class="offer-top-note">Acesso imediato após confirmação</span>
             </div>
 
             <div class="offer-card-body">
-              <div class="offer-card-head">
-                <h3>Pacote Completo</h3>
-                <p>Leve o livro principal e receba os três bônus exclusivos.</p>
+              <div class="offer-featured-showcase">
+                <div class="offer-featured-mockup">
+                  <img
+                    src="https://i.ibb.co/N6KCJSrh/Guia-da-Sa-de-Natural-Chinesa.png"
+                    alt="Pacote Completo — 100 Receitas Tradicionais da Mestra Lin e 3 Bônus"
+                    width="420"
+                    height="630"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="offer-featured-head">
+                  <span class="offer-kicker offer-kicker--featured">Opção 2 · Livro Principal + 3 Bônus</span>
+                  <h3>Pacote Completo</h3>
+                  <p>Leve o livro principal e receba os três bônus exclusivos.</p>
+                </div>
               </div>
 
               <div class="price-box">
@@ -2369,24 +2605,52 @@
                 <div class="price-note">Pagamento único · Pix, cartão ou boleto</div>
               </div>
 
-              <ul class="offer-checklist">
-                <li class="main-item">
-                  <span class="check">✓</span>
-                  <span>100 Receitas Tradicionais da Mestra Lin.</span>
-                </li>
-                <li>
-                  <span class="check">✓</span>
-                  <span>Bônus 1 — Plano de 30 Dias.</span>
-                </li>
-                <li>
-                  <span class="check">✓</span>
-                  <span>Bônus 2 — Guia dos Chás.</span>
-                </li>
-                <li>
-                  <span class="check">✓</span>
-                  <span>Bônus 3 — Saúde e Autocuidado na Horta.</span>
-                </li>
-              </ul>
+              <div class="offer-featured-list">
+                <div class="offer-item-row offer-item-row--main">
+                  <div class="offer-item-left">
+                    <span class="offer-item-check">✓</span>
+                    <span>100 Receitas Tradicionais da Mestra Lin.</span>
+                  </div>
+                  <span class="offer-item-tag">Principal</span>
+                </div>
+
+                <div class="offer-item-row">
+                  <div class="offer-item-left">
+                    <span class="offer-item-check">✓</span>
+                    <span>Bônus 1 — Plano de 30 Dias.</span>
+                  </div>
+                  <div class="offer-item-right">
+                    <span class="offer-item-strike">R$ 67</span>
+                    <span class="offer-item-included">Incluso</span>
+                  </div>
+                </div>
+
+                <div class="offer-item-row">
+                  <div class="offer-item-left">
+                    <span class="offer-item-check">✓</span>
+                    <span>Bônus 2 — Guia dos Chás.</span>
+                  </div>
+                  <div class="offer-item-right">
+                    <span class="offer-item-strike">R$ 47</span>
+                    <span class="offer-item-included">Incluso</span>
+                  </div>
+                </div>
+
+                <div class="offer-item-row">
+                  <div class="offer-item-left">
+                    <span class="offer-item-check">✓</span>
+                    <span>Bônus 3 — Saúde e Autocuidado na Horta.</span>
+                  </div>
+                  <div class="offer-item-right">
+                    <span class="offer-item-strike">R$ 47</span>
+                    <span class="offer-item-included">Incluso</span>
+                  </div>
+                </div>
+
+                <p class="offer-bonus-total-note">
+                  Os bônus juntos valem <strong>R$ 161</strong> — inclusos sem custo adicional
+                </p>
+              </div>
             </div>
           </div>
 
